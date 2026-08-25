@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>データサイエンス技法 講義サイト</title>
+<style>
+  :root{
+    --navy-dark:#0d2a4a;
+    --navy:#173f6b;
+    --navy-light:#2c5a8f;
+    --gold:#c9922a;
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --text:#1c2430;
+    --muted:#5c6675;
+    --border:#e2e5ea;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+  }
+  a{color:var(--navy);}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px;}
+
+  header.hero{
+    background:linear-gradient(135deg,var(--navy-dark),var(--navy) 70%);
+    color:#fff;
+    padding:60px 0 52px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    right:-80px;top:-80px;
+    width:280px;height:280px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.06);
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:13px;
+    letter-spacing:.12em;
+    background:rgba(255,255,255,0.14);
+    padding:5px 14px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(24px,4vw,36px);
+    margin:0 0 14px;
+    font-weight:700;
+    letter-spacing:.02em;
+  }
+  .hero p.lead{
+    font-size:15.5px;
+    color:rgba(255,255,255,0.88);
+    max-width:660px;
+    margin:0;
+  }
+  .hero-meta{
+    margin-top:26px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .hero-meta span{
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:8px 16px;
+    border-radius:8px;
+    font-size:13.5px;
+  }
+  .hero-note{
+    margin-top:20px;
+    font-size:12.5px;
+    color:rgba(255,255,255,0.65);
+  }
+
+  main{padding:52px 0 80px;}
+  section{margin-bottom:52px;}
+  h2{
+    font-size:21px;
+    border-left:6px solid var(--gold);
+    padding-left:14px;
+    margin:0 0 20px;
+    letter-spacing:.02em;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:26px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.03);
+  }
+
+  .about-text{margin:0 0 8px;color:var(--text);}
+  .about-text + .about-text{margin-top:12px;}
+
+  .unit-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .unit-grid .card{padding:20px;}
+  .unit-grid .num{
+    font-size:12.5px;
+    color:var(--gold);
+    font-weight:700;
+    letter-spacing:.06em;
+    margin-bottom:6px;
+  }
+  .unit-grid h3{margin:0 0 6px;font-size:15.5px;}
+  .unit-grid p{margin:0;color:var(--muted);font-size:13px;}
+
+  table.schedule{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 1px 3px rgba(0,0,0,0.03);
+  }
+  table.schedule th, table.schedule td{
+    padding:13px 16px;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+    font-size:14px;
+    vertical-align:top;
+  }
+  table.schedule th{
+    background:var(--navy-dark);
+    color:#fff;
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:.04em;
+  }
+  table.schedule td.session{
+    font-weight:700;
+    color:var(--navy-dark);
+    white-space:nowrap;
+  }
+  table.schedule td.origin{
+    color:var(--muted);
+    font-size:12.5px;
+    white-space:nowrap;
+  }
+  table.schedule tr:last-child td{border-bottom:none;}
+  table.schedule tr:hover td{background:#fafbfc;}
+
+  .lecture-block{margin-bottom:20px;}
+  .lecture-block h3{
+    font-size:16px;
+    color:var(--navy-dark);
+    margin:0 0 12px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .lecture-block h3 .tag{
+    font-weight:700;
+    color:#fff;
+    background:var(--navy);
+    font-size:12px;
+    padding:3px 10px;
+    border-radius:999px;
+    letter-spacing:.03em;
+  }
+  .lecture-block h3 .sub{
+    font-weight:400;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .file-list{
+    display:grid;
+    gap:10px;
+  }
+  .file-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 18px;
+  }
+  .file-item .info{display:flex;align-items:center;gap:12px;min-width:0;}
+  .file-icon{
+    flex:none;
+    width:34px;height:34px;
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:700;color:#fff;
+  }
+  .file-icon.ppt{background:#c14b23;}
+  .file-icon.pdf{background:#a3272c;}
+  .file-icon.xls{background:#1a7a4c;}
+  .file-icon.csv{background:#1f7a52;}
+  .file-name{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .file-sub{font-size:12.5px;color:var(--muted);}
+  .dl-btn{
+    flex:none;
+    text-decoration:none;
+    background:var(--navy);
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+    padding:9px 16px;
+    border-radius:8px;
+    transition:background .15s ease;
+    white-space:nowrap;
+  }
+  .dl-btn:hover{background:var(--navy-dark);}
+  .reuse-note{
+    background:#f7f8fb;
+    border:1px dashed #c7ccd6;
+    border-radius:10px;
+    padding:14px 18px;
+    color:var(--muted);
+    font-size:13.5px;
+  }
+
+  .materials-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--navy-dark);
+    background:#eaf0f7;
+    border:1px solid var(--border);
+    padding:9px 16px;
+    border-radius:8px;
+    text-decoration:none;
+    margin-bottom:24px;
+  }
+  .materials-link:hover{background:#dde8f2;}
+
+  .toggle-wrap{margin-bottom:16px;}
+  details.lecture-details{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:6px 20px;
+    margin-bottom:10px;
+  }
+  details.lecture-details summary{
+    cursor:pointer;
+    padding:12px 0;
+    font-weight:700;
+    color:var(--navy-dark);
+    font-size:15px;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  details.lecture-details summary::-webkit-details-marker{display:none;}
+  details.lecture-details summary::before{
+    content:"▸";
+    color:var(--gold);
+    transition:transform .15s ease;
+  }
+  details.lecture-details[open] summary::before{
+    transform:rotate(90deg);
+  }
+  details.lecture-details summary .sub{
+    font-weight:400;
+    color:var(--muted);
+    font-size:13px;
+  }
+  details.lecture-details .inner{padding:0 0 16px;}
+
+  footer{
+    background:var(--navy-dark);
+    color:rgba(255,255,255,0.75);
+    padding:26px 0;
+    font-size:13px;
+    text-align:center;
+  }
+  footer a{color:#fff;}
+
+  @media (max-width:820px){
+    .unit-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:720px){
+    .unit-grid{grid-template-columns:1fr;}
+    table.schedule{font-size:12.5px;}
+    table.schedule th, table.schedule td{padding:10px;}
+    .file-item{flex-direction:column;align-items:flex-start;}
+    .dl-btn{width:100%;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">東洋学園大学 講義科目</span>
+    <h1>データサイエンス技法</h1>
+    <p class="lead">記述統計・データ収集から、推定/検定・回帰分析、データの可視化、そしてバイブコーディングやNotebookLM・情報発信まで。全15回で学ぶ実践データサイエンス講義です。</p>
+    <div class="hero-meta">
+      <span>🏫 東洋学園大学</span>
+      <span>📘 データサイエンス技法</span>
+      <span>📅 全15回</span>
+    </div>
+    <p class="hero-note">※ 本サイトは講義担当者が運営する非公式の講義補助サイトです。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2>講義の概要</h2>
+    <div class="card">
+      <p class="about-text">この講義は、北海道大学で実施した3日間の集中講義「データサイエンス入門」の内容を、東洋学園大学の通常セメスター科目「データサイエンス技法」（全15回）向けに再構成したものです。</p>
+      <p class="about-text">集中講義の1コマ（90分）分の内容を、基礎編と演習編の2回に分けて丁寧に扱うことで、初めてデータサイエンスに触れる学生でも段階的に理解を深められる構成にしています。</p>
+    </div>
+  </section>
+
+  <section id="units">
+    <h2>4つの学習ユニット</h2>
+    <div class="unit-grid">
+      <div class="card">
+        <div class="num">UNIT 1 ・ 第1〜4回</div>
+        <h3>データの基礎を知る</h3>
+        <p>記述統計学の基本と、Google Apps Script(GAS)を使ったデータ収集の方法を学びます。</p>
+      </div>
+      <div class="card">
+        <div class="num">UNIT 2 ・ 第5〜10回</div>
+        <h3>統計学と可視化を学ぶ</h3>
+        <p>推定と検定、回帰分析、そしてAI×Pythonによるデータの可視化を学びます。</p>
+      </div>
+      <div class="card">
+        <div class="num">UNIT 3 ・ 第11〜14回</div>
+        <h3>作る・調べる・発信する力</h3>
+        <p>バイブコーディングによるアプリ開発、NotebookLMによる情報収集とWebスクレイピング、YouTubeでの情報発信を学びます。</p>
+      </div>
+      <div class="card">
+        <div class="num">UNIT 4 ・ 第15回</div>
+        <h3>総合演習</h3>
+        <p>これまでの学習内容を活かし、実データを使った統計分析と提案をまとめる総合演習に取り組みます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <h2>講義スケジュール（全15回）</h2>
+    <table class="schedule">
+      <thead>
+        <tr>
+          <th>回</th>
+          <th>内容</th>
+          <th>元の講義（参考）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="session">第1回</td><td>記述統計学①（基礎）</td><td class="origin">1日目・1限</td></tr>
+        <tr><td class="session">第2回</td><td>記述統計学②（演習）</td><td class="origin">1日目・1限</td></tr>
+        <tr><td class="session">第3回</td><td>GASを使ったデータ収集方法①（基礎）</td><td class="origin">1日目・2限</td></tr>
+        <tr><td class="session">第4回</td><td>GASを使ったデータ収集方法②（演習）</td><td class="origin">1日目・2限</td></tr>
+        <tr><td class="session">第5回</td><td>推定と検定①（基礎・標準化）</td><td class="origin">2日目・1限</td></tr>
+        <tr><td class="session">第6回</td><td>推定と検定②（演習）</td><td class="origin">2日目・1限</td></tr>
+        <tr><td class="session">第7回</td><td>回帰分析①（基礎）</td><td class="origin">2日目・2限</td></tr>
+        <tr><td class="session">第8回</td><td>回帰分析②（演習）</td><td class="origin">2日目・2限</td></tr>
+        <tr><td class="session">第9回</td><td>データの可視化①（AI×Python・基礎）</td><td class="origin">追加教材</td></tr>
+        <tr><td class="session">第10回</td><td>データの可視化②（演習）</td><td class="origin">追加教材</td></tr>
+        <tr><td class="session">第11回</td><td>バイブコーディングによるアプリ開発①（基礎）</td><td class="origin">2日目・5限</td></tr>
+        <tr><td class="session">第12回</td><td>バイブコーディングによるアプリ開発②（実践）</td><td class="origin">2日目・5限</td></tr>
+        <tr><td class="session">第13回</td><td>NotebookLMによる情報収集・Webスクレイピング</td><td class="origin">3日目・1限</td></tr>
+        <tr><td class="session">第14回</td><td>YouTubeチャンネルの開設・動画/音楽制作編集</td><td class="origin">3日目・2限</td></tr>
+        <tr><td class="session">第15回</td><td>総合演習・まとめ</td><td class="origin">3日目・5限</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="materials">
+    <h2>講義資料ダウンロード</h2>
+
+    <a class="materials-link" href="https://github.com/hurricanemino730-crypto/toyogakuen-ds-methods/tree/main/materials" target="_blank" rel="noopener">📂 GitHubで資料フォルダ一覧を見る</a>
+
+    <div class="toggle-wrap">
+
+      <details class="lecture-details" open>
+        <summary>第1回 <span class="sub">記述統計学①（基礎）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">記述統計学（基礎編）</div><div class="file-sub">1st_Lecture.pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec01/1st_Lecture.pdf" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第2回 <span class="sub">記述統計学②（演習）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon xls">XLS</div>
+              <div><div class="file-name">演習：記述統計</div><div class="file-sub">演習session1(記述統計).xlsx</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec02/%E6%BC%94%E7%BF%92session1(%E8%A8%98%E8%BF%B0%E7%B5%B1%E8%A8%88).xlsx" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第3回 <span class="sub">GASを使ったデータ収集方法①（基礎）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">GASを使ったデータ収集方法</div><div class="file-sub">2nd_Lecture.pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec03/2nd_Lecture.pdf" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第4回 <span class="sub">GASを使ったデータ収集方法②（演習）</span></summary>
+        <div class="inner">
+          <div class="reuse-note">第3回の資料をもとに、各自のGoogleアカウントで実際にフォームを作成し、データ収集を体験する演習回です。</div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第5回 <span class="sub">推定と検定①（基礎・標準化）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon ppt">PPT</div>
+              <div><div class="file-name">推定と検定</div><div class="file-sub">3rd_Lecture.pptx</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec05/3rd_Lecture.pptx" download>ダウンロード</a>
+          </div>
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">推定と検定（ディスカッション版）</div><div class="file-sub">3rd_Lecture(dis).pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec05/3rd_Lecture(dis).pdf" download>ダウンロード</a>
+          </div>
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">補足：標準化（Z値）</div><div class="file-sub">normalization_Lecture.pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec05/normalization_Lecture.pdf" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第6回 <span class="sub">推定と検定②（演習）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon xls">XLS</div>
+              <div><div class="file-name">演習：推定と検定</div><div class="file-sub">3rd_Lecuture_problem.xlsx</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec06/3rd_Lecuture_problem.xlsx" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第7回 <span class="sub">回帰分析①（基礎）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">回帰分析</div><div class="file-sub">4th_Lecture.pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec07/4th_Lecture.pdf" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第8回 <span class="sub">回帰分析②（演習）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon xls">XLS</div>
+              <div><div class="file-name">演習：回帰分析</div><div class="file-sub">4th_Lecture_problem.xlsx</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec08/4th_Lecture_problem.xlsx" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第9回 <span class="sub">データの可視化①（AI×Python・基礎）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">AI×Pythonによるデータの可視化</div><div class="file-sub">data_visualization.pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec09/data_visualization.pdf" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第10回 <span class="sub">データの可視化②（演習）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon csv">CSV</div>
+              <div><div class="file-name">演習データ：オンライン食品注文データセット</div><div class="file-sub">onlinefoods.csv</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec10/onlinefoods.csv" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第11回 <span class="sub">バイブコーディングによるアプリ開発①（基礎）</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">バイブコーディング（自分だけのアプリを作る）</div><div class="file-sub">5th_Lecture(MY_App).pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec11/5th_Lecture(MY_App).pdf" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第12回 <span class="sub">バイブコーディングによるアプリ開発②（実践）</span></summary>
+        <div class="inner">
+          <div class="reuse-note">第11回の資料をもとに、各自のテーマでアプリを実際に作成・発表する実践回です。</div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第13回 <span class="sub">NotebookLMによる情報収集・Webスクレイピング</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">NotebookLMによる情報収集・Webスクレイピング</div><div class="file-sub">6th_Lecture.pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec13/6th_Lecture.pdf" download>ダウンロード</a>
+          </div>
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon csv">CSV</div>
+              <div><div class="file-name">演習：スクレイピングデータ（食べログ）</div><div class="file-sub">tabelog_data.csv</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec13/tabelog_data.csv" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第14回 <span class="sub">YouTubeチャンネルの開設・動画/音楽制作編集</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">YouTubeチャンネルの開設方法と動画のアップ法</div><div class="file-sub">7th_Lecuture.pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec14/7th_Lecuture.pdf" download>ダウンロード</a>
+          </div>
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">音楽制作＆動画編集</div><div class="file-sub">7(2)th_Lecture.pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec14/7(2)th_Lecture.pdf" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-details">
+        <summary>第15回 <span class="sub">総合演習・まとめ</span></summary>
+        <div class="inner file-list">
+          <div class="file-item">
+            <div class="info">
+              <div class="file-icon pdf">PDF</div>
+              <div><div class="file-name">飲食店口コミデータの統計分析と出店戦略提案</div><div class="file-sub">最終試験課題.pdf</div></div>
+            </div>
+            <a class="dl-btn" href="materials/lec15/%E6%9C%80%E7%B5%82%E8%A9%A6%E9%A8%93%E8%AA%B2%E9%A1%8C.pdf" download>ダウンロード</a>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    東洋学園大学「データサイエンス技法」講義サイト
+  </div>
+</footer>
+
+</body>
+</html>
